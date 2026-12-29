@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ryco protein</title>
+<meta name="claude:search" content="Shop website for Ryco protein powder in chocolate and vanilla. Scrolling plays a 3D story: a tub tumbles in, opens, a scoop and cold milk become a shake, and a melting drip floods the screen. Visitors switch flavour, build a shake with add-ins and fill a bag. Bright sky blue and yellow with dripping chocolate. Preview of a product landing page or store.">
+<meta name="description" content="Ryco protein powder in chocolate and vanilla. Scroll to watch a shake come together, build your own and fill your bag.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- preview: remove this line at launch -->
+<meta name="theme-color" content="#4a1f12">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-flavour="chocolate">
+<a class="skip" href="#flavours">Skip the animation</a>
+
+<header>
+  <a class="pill brand" href="#top" data-logo></a>
+  <nav class="pill" aria-label="Main">
+    <a href="#flavours">Flavours</a><a href="#build">Build a shake</a><a href="#questions">Questions</a>
+  </nav>
+  <button class="pill bag" id="bag-open" type="button">Bag <b id="bag-count">0</b></button>
+</header>
+
+<main id="top">
+  <section id="story" aria-label="How a Ryco shake comes together">
+    <div class="stage">
+      <svg class="sketch" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <svg class="drip" aria-hidden="true"></svg>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <img class="fallback" src="img/tub-chocolate.webp" alt="" hidden>
+
+      <div class="cap" data-in="0" data-out=".11">
+        <h1>Protein that drinks like a milkshake</h1>
+        <p>Ryco protein powder in chocolate and vanilla. Scroll to see a shake come together.</p>
+      </div>
+      <div class="cap" data-in=".15" data-out=".275">
+        <h2>Twist it open</h2>
+        <p>Fine powder that’s ready to mix, in a tub that reseals.</p>
+      </div>
+      <div class="cap" data-in=".3" data-out=".42">
+        <h2>Take one heaped scoop</h2>
+        <p>The scoop is in the tub. Level it for a lighter shake.</p>
+      </div>
+      <div class="cap" data-in=".48" data-out=".595">
+        <h2>Pour the milk first</h2>
+        <p>Cold is best. Adding liquid before powder helps prevent lumps.</p>
+      </div>
+      <div class="cap" data-in=".635" data-out=".745">
+        <h2>In goes the powder</h2>
+        <p>Stir or shake until the colour is even.</p>
+      </div>
+      <div class="cap last" data-in=".83" data-out="2">
+        <h2>Your shake is ready</h2>
+        <p data-f="blurb"></p>
+        <div class="row"><button class="btn light" type="button" data-add>Add <span data-f="name"></span> to bag</button><a class="btn ghost" href="#build">Build your own</a></div>
+      </div>
+
+      <div class="switch" role="group" aria-label="Choose a flavour">
+        <button type="button" data-pick="chocolate">Chocolate</button><button type="button" data-pick="vanilla">Vanilla</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="flavours" aria-labelledby="fl-h">
+    <h2 id="fl-h">Two flavours to start</h2>
+    <div class="duo"></div>
+    <p class="next">More flavours are on the way.</p>
+  </section>
+
+  <section id="build" aria-labelledby="b-h">
+    <div class="wrap">
+      <div class="pour"><svg id="mix" viewBox="0 0 400 520" role="img" aria-labelledby="mix-name"></svg></div>
+      <div class="kit">
+        <h2 id="b-h">Build a shake</h2>
+        <fieldset><legend>Flavour</legend><div class="opts" id="o-flavour"></div></fieldset>
+        <fieldset><legend>Liquid</legend><div class="opts" id="o-base"></div></fieldset>
+        <fieldset><legend>Add-ins, up to three</legend><div class="opts" id="o-extra"></div></fieldset>
+        <div class="recipe" aria-live="polite"><h3 id="mix-name"></h3><ol id="mix-steps"></ol></div>
+        <button class="btn" type="button" id="surprise">Surprise me</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" aria-labelledby="s-h">
+    <div class="wrap">
+      <div class="plate"><img id="shop-img" src="img/tub-chocolate.webp" width="900" height="1100" alt="Ryco chocolate protein powder tub"></div>
+      <div class="buy">
+        <h2 id="s-h">Ryco <span data-f="name"></span></h2>
+        <p data-f="blurb"></p>
+        <div class="opts" role="group" aria-label="Flavour"><button type="button" class="opt" data-pick="chocolate">Chocolate</button><button type="button" class="opt" data-pick="vanilla">Vanilla</button></div>
+        <p class="price"><b data-f="price"></b> <span data-f="size"></span></p>
+        <div class="row">
+          <div class="qty"><button type="button" id="less" aria-label="One fewer">−</button><output id="qty">1</output><button type="button" id="more" aria-label="One more">+</button></div>
+          <button class="btn" type="button" id="add">Add to bag</button>
+        </div>
+        <p class="small" id="sample">Sample price and pack size, until the real ones are set.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" aria-labelledby="q-h">
+    <div class="wrap">
+      <h2 id="q-h">Common questions</h2>
+      <div class="faq">
+        <details open><summary>How much protein is in a scoop?</summary><p>The full nutrition table goes here as soon as the final label is ready. We’ll publish the figures only once they’re confirmed.</p></details>
+        <details><summary>What’s in it, and is it safe with allergies?</summary><p>The complete ingredient and allergen list will be on this page and on the tub before ordering opens. If you have an allergy, wait for that list.</p></details>
+        <details><summary>Milk or water?</summary><p>Both work. Milk gives a thicker, creamier shake. Water makes it lighter and quicker.</p></details>
+        <details><summary>How do I avoid lumps?</summary><p>Liquid first, powder second, then shake hard with the lid on. If you’re stirring in a glass, add the powder in two goes.</p></details>
+        <details><summary>When can I order?</summary><p>Soon. You can fill a bag today to see how it works, but checkout isn’t open yet and nothing will be charged.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="foot-drip" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div data-logo class="big"></div>
+    <div class="links"><a href="#top">Watch it again</a><a href="#flavours">Flavours</a><a href="#build">Build a shake</a><a href="#shop">Shop</a><a href="#questions">Questions</a><span id="social"></span></div>
+    <p class="small">Preview site. The logo and packaging are placeholders.</p>
+  </div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bag-h">
+  <div class="bag-in">
+    <div class="bag-top"><h2 id="bag-h">Your bag</h2><button type="button" id="bag-close" class="x" aria-label="Close bag">×</button></div>
+    <div id="bag-list"></div>
+    <div id="bag-sum"></div>
+  </div>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

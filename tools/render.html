@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Render product pictures</title>
+<style>@font-face{font-family:Bagel;src:url(../fonts/bagel.woff2)}@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2);font-weight:300 900}body{font:16px Figtree;background:#8fd3f4}img{height:80vh}</style>
+<p>Right-click each picture and save it into <b>img/</b> under the name shown.</p><div id="out"></div>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
+import { FLAVOURS } from '../js/config.js';
+import { makeTub } from '../js/models.js';
+await Promise.all([document.fonts.load('40px Bagel'), document.fonts.load('600 40px Figtree')]);
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+r.setSize(1350, 1650); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.08; r.shadowMap.enabled = true;
+const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(24, 900 / 1100, .1, 50);
+s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .03).texture; s.environmentIntensity = .62;
+const l = new THREE.DirectionalLight('#fff3e0', 2.6); l.position.set(-4, 8, 5); l.castShadow = true; l.shadow.normalBias = .03; s.add(l);
+c.position.set(0, 2.5, 7.4); c.lookAt(0, 1.24, 0);
+for (const [k, f] of Object.entries(FLAVOURS)) {
+  const t = makeTub(f); t.rotation.y = .22; s.add(t); r.render(s, c); s.remove(t);
+  document.querySelector('#out').insertAdjacentHTML('beforeend', `<figure><img id="${k}" src="${r.domElement.toDataURL('image/png')}"><figcaption>tub-${k}.webp (or .png)</figcaption></figure>`);
+}
+document.body.dataset.ready = 1;
+</script>
