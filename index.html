@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ryco protein</title>
-<meta name="claude:search" content="Shop website for Ryco protein powder in chocolate and vanilla. Scrolling plays a 3D story: a tub tumbles in, opens, a scoop and cold milk become a shake, and a melting drip floods the screen. Visitors switch flavour, build a shake with add-ins and fill a bag. Bright sky blue and yellow with dripping chocolate. Preview of a product landing page or store.">
+<meta name="claude:search" content="Shop website for Ryco protein powder in chocolate and vanilla. Scrolling plays a 3D story: a tub tumbles in, opens, a scoop and cold milk become a shake, and a melting drip floods the screen. Visitors switch flavour, build a shake with add-ins and fill a bag. Bright colour blocks that melt into each other, with floating chocolate and vanilla flowers. Preview of a product landing page or store.">
 <meta name="description" content="Ryco protein powder in chocolate and vanilla. Scroll to watch a shake come together, build your own and fill your bag.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><!-- preview: remove this line at launch -->
@@ -71,7 +71,26 @@
     <p class="next">More flavours are on the way.</p>
   </section>
 
+  <section class="taste t-choc" aria-labelledby="t1">
+    <svg class="edge" data-c="#2b100a" aria-hidden="true"></svg>
+    <div class="wrap">
+      <div class="art"><img src="img/chocolate-bar.webp" data-par=".1" width="1000" height="900" loading="lazy" alt="Broken chocolate bar with crumbs"></div>
+      <div class="say"><h2 id="t1">Chocolate that <em>means it</em></h2><p>Chocolate should be the first thing you taste. Ours goes rich and thick with milk, and stays bold when you mix it with coffee.</p><button class="btn" type="button" data-add="chocolate">Add Chocolate to bag</button></div>
+    </div>
+    <img class="bit b1" src="img/piece-chocolate.webp" data-par=".32" alt=""><img class="bit b2" src="img/scoop-chocolate.webp" data-par="-.16" alt="">
+  </section>
+
+  <section class="taste t-van" aria-labelledby="t2">
+    <svg class="edge" data-c="#ffb9cb" aria-hidden="true"></svg>
+    <div class="wrap">
+      <div class="say"><h2 id="t2">Vanilla that <em>goes with everything</em></h2><p>Smooth on its own and easy to build on. Add a banana, a handful of berries or a shot of coffee and it’s a different shake.</p><button class="btn" type="button" data-add="vanilla">Add Vanilla to bag</button></div>
+      <div class="art"><img src="img/vanilla-flowers.webp" data-par=".1" width="1000" height="900" loading="lazy" alt="Vanilla flowers and pods"></div>
+    </div>
+    <img class="bit b1" src="img/piece-vanilla.webp" data-par=".32" alt=""><img class="bit b2" src="img/scoop-vanilla.webp" data-par="-.16" alt="">
+  </section>
+
   <section id="build" aria-labelledby="b-h">
+    <svg class="edge" data-c="#1d6fe0" aria-hidden="true"></svg>
     <div class="wrap">
       <div class="pour"><svg id="mix" viewBox="0 0 400 520" role="img" aria-labelledby="mix-name"></svg></div>
       <div class="kit">
@@ -86,8 +105,9 @@
   </section>
 
   <section id="shop" aria-labelledby="s-h">
+    <svg class="edge" data-c="#ff5230" aria-hidden="true"></svg>
     <div class="wrap">
-      <div class="plate"><img id="shop-img" src="img/tub-chocolate.webp" width="900" height="1100" alt="Ryco chocolate protein powder tub"></div>
+      <div class="plate"><span class="halo"></span><img class="bit p1" data-piece data-par=".14" alt=""><img class="bit p2" data-piece data-par="-.12" alt=""><img class="bit p3" data-piece data-par=".24" alt=""><img class="bit p4" data-piece data-par="-.2" alt=""><img id="shop-img" src="img/tub-chocolate.webp" width="900" height="1100" alt="Ryco chocolate protein powder tub"></div>
       <div class="buy">
         <h2 id="s-h">Ryco <span data-f="name"></span></h2>
         <p data-f="blurb"></p>
@@ -103,6 +123,7 @@
   </section>
 
   <section id="questions" aria-labelledby="q-h">
+    <svg class="edge" data-c="var(--world)" aria-hidden="true"></svg>
     <div class="wrap">
       <h2 id="q-h">Common questions</h2>
       <div class="faq">

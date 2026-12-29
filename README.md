@@ -29,4 +29,4 @@ After changing the logo, label or colours, open `/tools/render.html` and save th
 - Remove the `noindex` line in `index.html`
 - Connect a real checkout: the bag only lives in the visitor's browser today
 
-Third-party: three.js (MIT, `vendor/THREE-LICENSE`), Bagel Fat One and Figtree fonts (SIL Open Font License).
+Third-party: three.js (MIT, `vendor/THREE-LICENSE`), Bagel Fat One, Figtree and Kaushan Script fonts (SIL Open Font License).

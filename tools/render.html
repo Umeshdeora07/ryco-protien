@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import { FLAVOURS } from '../js/config.js';
-import { makeTub } from '../js/models.js';
+import { makeTub, makeFloaters, makeScoop, powderMaterial } from '../js/models.js';
 await Promise.all([document.fonts.load('40px Bagel'), document.fonts.load('600 40px Figtree')]);
 const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
 r.setSize(1350, 1650); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.08; r.shadowMap.enabled = true;
@@ -18,5 +18,35 @@ for (const [k, f] of Object.entries(FLAVOURS)) {
   const t = makeTub(f); t.rotation.y = .22; s.add(t); r.render(s, c); s.remove(t);
   document.querySelector('#out').insertAdjacentHTML('beforeend', `<figure><img id="${k}" src="${r.domElement.toDataURL('image/png')}"><figcaption>tub-${k}.webp (or .png)</figcaption></figure>`);
 }
+
+// ingredient pictures used in the colour blocks and around the shop tub
+r.setSize(1200, 1200); c.aspect = 1; c.updateProjectionMatrix();
+const shoot = (name, group, dist, y = 0) => {
+  c.position.set(0, y, dist); c.lookAt(0, 0, 0); s.add(group); r.render(s, c); s.remove(group);
+  document.querySelector('#out').insertAdjacentHTML('beforeend', `<figure><img id="${name}" src="${r.domElement.toDataURL('image/png')}"><figcaption>${name}.webp (or .png)</figcaption></figure>`);
+};
+const choc = () => makeFloaters('chocolate').children[1], van = (i) => makeFloaters('vanilla').children[i];
+const put = (o, x, y, z, rx, ry, rz, k = 1) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.setScalar(k); return o; };
+const crumb = new THREE.DodecahedronGeometry(1, 0), crumbM = new THREE.MeshPhysicalMaterial({ color: '#4a1f12', roughness: .4, clearcoat: .5 });
+const crumbs = (g, n, R) => { for (let i = 0; i < n; i++) { const a = i * 2.4, q = R * (.72 + ((i * 37) % 10) / 22), m = new THREE.Mesh(crumb, crumbM); g.add(put(m, Math.cos(a) * q, Math.sin(a) * q * .8, .3, i, i * 2, 0, .03 + ((i * 7) % 5) * .013)); } };
+{ // a broken chocolate bar
+  const g = new THREE.Group(), bar = (cols, rows) => {
+    const b = new THREE.Group(), w = cols * .5, h = rows * .5;
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) b.add(put(choc(), (i + .5) * .5 - w / 2, (j + .5) * .5 - h / 2, .1, 0, 0, 0));
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(w + .02, h + .02, .16), crumbM); slab.castShadow = slab.receiveShadow = true; b.add(slab);
+    return b;
+  };
+  g.add(put(bar(3, 4), -.3, .12, 0, -.35, .4, .32), put(bar(2, 2), .72, -.5, .75, -.25, -.35, -.3), put(choc(), .95, .75, .5, .5, .7, .4), put(choc(), -1.15, -.95, .6, .9, -.5, .3));
+  crumbs(g, 22, 1.5); shoot('chocolate-bar', g, 8.4, .6);
+}
+{ // vanilla flowers and pods
+  const g = new THREE.Group();
+  g.add(put(van(1), -.35, -.55, -.3, 0, .2, .5, 1.9), put(van(1), .3, -.65, -.1, 0, 0, -.35, 1.9), put(van(1), .05, -.85, .1, 0, 0, .1, 1.8),
+    put(van(0), -.5, .35, .2, -.2, .35, .2, 2.1), put(van(2), .62, .3, .35, -.15, -.4, .6, 2.3), put(van(3), .1, -.25, .9, -.35, .1, .1, 1.7));
+  shoot('vanilla-flowers', g, 7.6, .4);
+}
+shoot('piece-chocolate', put(choc(), 0, 0, 0, .5, .6, .35, 3.4), 6);
+shoot('piece-vanilla', put(van(0), 0, 0, 0, -.2, .4, .2, 3.4), 6);
+for (const [k, f] of Object.entries(FLAVOURS)) shoot('scoop-' + k, put(makeScoop(powderMaterial(f.powder)), -1.1, 0, 0, .75, -.35, .12, 1.5), 9.5);
 document.body.dataset.ready = 1;
 </script>

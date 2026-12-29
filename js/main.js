@@ -50,6 +50,7 @@ function pick(k, save = true) {
   im.classList.add('swap');
   setTimeout(() => { im.src = `img/tub-${k}.webp`; im.alt = `Ryco ${f.name.toLowerCase()} protein powder tub`; im.classList.remove('swap'); }, calm ? 0 : 180);
   $('.fallback').src = `img/tub-${k}.webp`;
+  $$('[data-piece]').forEach((e) => (e.src = `img/piece-${k}.webp`));
   scene?.setFlavour(k);
   if (save) store.set('ryco-flavour', k);
 }
@@ -101,6 +102,19 @@ const footDraw = () => {
 };
 footDraw();
 
+// each colour block melts into the next one
+const edges = () => $$('.edge').forEach((e, k) => {
+  const w = e.clientWidth, u = w < 700 ? 26 : 40; e.setAttribute('viewBox', `0 0 ${w} 80`);
+  let s = 'M0 0V22', x = 0;
+  for (let i = k * 3; x < w; i++) {
+    const g = u * (1 + ((i * 29) % 17) / 7), d = u * (0.55 + ((i * 13) % 7) / 12), l = 24 + ((i * 31) % 11) * (w < 700 ? 1.6 : 2.6), a = x + g;
+    s += `A${g / 2} ${Math.min(g / 2, 13)} 0 0 1 ${a} 22V${l}A${d / 2} ${d / 2} 0 0 0 ${a + d} ${l}V22`; x = a + d;
+  }
+  e.innerHTML = `<path style="fill:${e.dataset.c}" d="${s}V0Z"/>`;
+});
+edges();
+const floats = $$('[data-par]');
+
 /* ---------- scroll story ---------- */
 const story = $('#story'), stage = $('.stage'), canvas = $('#scene'), sketch = $('.sketch'), drip = createDrip($('.drip'));
 const caps = $$('.cap').map((el) => ({ el, a: +el.dataset.in, b: +el.dataset.out }));
@@ -112,7 +126,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000), time = calm ? 0 : now / 1000; last = now;
   const g = goal(); p += (g - p) * (calm ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(g - p) < 0.0002) p = g;
   const key = stage.clientWidth + 'x' + stage.clientHeight;
-  if (key !== size) { size = key; drip.resize(); scene?.resize(); footDraw(); }
+  if (key !== size) { size = key; drip.resize(); scene?.resize(); footDraw(); edges(); }
   if (story.getBoundingClientRect().bottom > -50) {
     drip.draw(p, sm(p, 0.735, 0.83), time);
     for (const { el, a, b } of caps) {
@@ -123,6 +137,11 @@ function frame(now) {
     const s = 1 - sm(p, 0.13, 0.22) + sm(p, 0.45, 0.52) * (1 - sm(p, 0.63, 0.68));
     sketch.style.opacity = s * 0.5; sketch.style.transform = `translateY(${(1 - s) * 60}px) scale(${1 + (1 - s) * 0.15})`;
     scene?.render(p, dt, time);
+  }
+  if (!calm) for (const e of floats) { // ingredients drift at different speeds while you scroll
+    const r = e.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+    const d = +e.dataset.par, y = (r.top + r.height / 2 - innerHeight / 2) * d;
+    e.style.transform = `translateY(${y + Math.sin(now / 1100 + d * 30) * 7}px) rotate(${y * 0.09}deg)`;
   }
   const wy = words[0].parentElement.getBoundingClientRect();
   if (!calm && wy.top < innerHeight && wy.bottom > 0) words.forEach((r, i) => { // slides on its own, faster while scrolling
