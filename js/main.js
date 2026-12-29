@@ -14,6 +14,9 @@ const store = {
 $$('[data-logo]').forEach((e) => (e.innerHTML = logoSVG()));
 $('.duo').innerHTML = Object.entries(FLAVOURS).map(([k, f]) => `<article style="--w:${f.world}"><h3>${f.name}</h3><p>${f.blurb}</p>
   <button class="btn" type="button" data-add="${k}">Add to bag</button><img src="img/tub-${k}.webp" width="900" height="1100" loading="lazy" alt="Ryco ${f.name.toLowerCase()} protein powder tub"></article>`).join('');
+const words = $$('.words div');
+[['Chocolate', 'Vanilla', 'Shake it', 'Blend it'], ['With milk', 'With coffee', 'With banana', 'With oats']]
+  .forEach((w, i) => (words[i].innerHTML = [...w, ...w, ...w, ...w].map((t) => `<span>${t}</span>`).join('')));
 $('#sample').hidden = !SHOP.priceIsSample;
 if (SHOP.instagram) $('#social').insertAdjacentHTML('beforeend', `<a href="${SHOP.instagram}">Instagram</a>`);
 if (SHOP.email) $('#social').insertAdjacentHTML('beforeend', ` <a href="mailto:${SHOP.email}">${SHOP.email}</a>`);
@@ -121,6 +124,11 @@ function frame(now) {
     sketch.style.opacity = s * 0.5; sketch.style.transform = `translateY(${(1 - s) * 60}px) scale(${1 + (1 - s) * 0.15})`;
     scene?.render(p, dt, time);
   }
+  const wy = words[0].parentElement.getBoundingClientRect();
+  if (!calm && wy.top < innerHeight && wy.bottom > 0) words.forEach((r, i) => { // slides on its own, faster while scrolling
+    const loop = r.scrollWidth / 4, x = (((now * 0.045 - wy.top * 0.7) % loop) + loop) % loop;
+    r.style.transform = `translate3d(${i ? x - loop : -x}px,0,0)`;
+  });
   requestAnimationFrame(frame);
 }
 addEventListener('pointermove', (e) => { if (scene && !calm && e.pointerType === 'mouse') { scene.pointer.x = e.clientX / innerWidth * 2 - 1; scene.pointer.y = e.clientY / innerHeight * 2 - 1; } });
